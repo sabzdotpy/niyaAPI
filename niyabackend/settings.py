@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-%396@kmw=pxyq*jaf=59ko*1cr%xnt5g$^!jwcy=_4!$g@#y4m"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["https://niya-wheat.vercel.app", "niya-wheat.vercel.app", "localhost", "127.0.0.1"]
 
 
 # Application definition
@@ -70,7 +70,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "niyabackend.wsgi.application"
+WSGI_APPLICATION = 'niyabackend.wsgi.app'
 
 
 # Database

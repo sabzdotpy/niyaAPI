@@ -1,0 +1,8 @@
+{
+  "builds": [
+    { "src": "niyabackend/wsgi.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "niyabackend/wsgi.py" }
+  ]
+}
