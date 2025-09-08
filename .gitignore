@@ -24,3 +24,4 @@ admin_sdk.json
 
 # database
 db.sqlite3
+authentication/__pycache__/*.pyc
