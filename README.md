@@ -2,11 +2,11 @@
 
 NiyaAPI is a backend API built with Django, designed to power the Niya health platform. The API provides endpoints for medical diagnosis predictions using machine learning, as well as general-purpose AI chat and database management features. This project aims to deliver reliable, scalable, and intelligent backend services for healthcare applications.
 
-**Frontend:** [Niya Frontend](https://github.com/sabzdotpy/niya)
+**🖥️ Frontend:** [Niya Frontend](https://github.com/sabzdotpy/niya)
 
 ---
 
-## Django Apps Overview
+## 🔷 Django Apps Overview
 
 ### 1. `diagnosis`
 - **Purpose:** Handles all machine learning-related features, including medical diagnosis predictions based on user symptoms.
@@ -24,7 +24,7 @@ NiyaAPI is a backend API built with Django, designed to power the Niya health pl
 
 ---
 
-## API Routes
+## 🧭 API Routes
 
 ### `diagnosis` App
 | Route | Method | Description |
@@ -43,7 +43,7 @@ NiyaAPI is a backend API built with Django, designed to power the Niya health pl
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 1. **Clone the repository:**
    ```sh
@@ -65,7 +65,7 @@ NiyaAPI is a backend API built with Django, designed to power the Niya health pl
 
 ---
 
-### MUST DO! Environment Variables & Firebase Setup
+### ⚠️ MUST DO! Environment Variables & Firebase Setup
 
 - **Environment Variables:**
     1. Gemini API Key
@@ -83,7 +83,7 @@ NiyaAPI is a backend API built with Django, designed to power the Niya health pl
 
 ---
 
-## Project Structure
+## 🗂️ Project Structure
 - `core/` — Core backend logic, AI chat, database models, admin, services
 - `diagnosis/` — ML models, prediction endpoints, health datasets
 - `ml/` — Machine learning scripts and saved models
