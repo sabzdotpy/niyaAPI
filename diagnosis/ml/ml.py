@@ -44,6 +44,7 @@ def get_reduced_data():
     return GLOBALS["reduced_data"]
 
 def list_to_string(mylist):
+    print(f"My list: {mylist}")
     mystring = ""
     for item in mylist:
         mystring += item.replace('_', ' ') + ', '
@@ -251,27 +252,32 @@ def retrieve_model():
     return model, X
 
 def predict(symptoms_exp):
-        # print(f"Symptoms experienced: {list_to_string(symptoms_exp)}")
+        try:
+            print(f"Symptoms experienced: {list_to_string(symptoms_exp)}")
+            trained_model, X = retrieve_model()
+            # print(X)
 
+            symptoms_dict = {}
 
-        trained_model, X = retrieve_model()
-        # print(X)
+            for index, symptom in enumerate(X):
+                symptoms_dict[symptom] = index
 
-        symptoms_dict = {}
+            input_vector = np.zeros(len(symptoms_dict))
+            for item in symptoms_exp:
+                input_vector[[symptoms_dict[item]]] = 1
 
-        for index, symptom in enumerate(X):
-            symptoms_dict[symptom] = index
-
-        input_vector = np.zeros(len(symptoms_dict))
-        for item in symptoms_exp:
-            input_vector[[symptoms_dict[item]]] = 1
-
-        return list(trained_model.predict([input_vector]))
+            return list(trained_model.predict([input_vector]))
+        except Exception as e:
+            print(e)
+            raise Exception(e)
 
 
 def predict_disease(symptoms_arr: list) -> list:
     # ts = pc()
     predicted_disease = predict(symptoms_arr)
+    print("~~~~~~~~~~~")
+    print(f"Predicted Disease: {predicted_disease}")
+    print(f"Present Disease: {present_disease[0]}")
     # te = pc()
 
     # print(te - ts)
@@ -282,6 +288,7 @@ def predict_disease(symptoms_arr: list) -> list:
     # print("----------------------")
 
     predicted_disease.append(present_disease[0])
+    print(list(predicted_disease))
     # print("-------")
     # print(predicted_disease)
 

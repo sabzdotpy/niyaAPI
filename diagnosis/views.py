@@ -1,28 +1,38 @@
 from django.views import View
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_exempt
 from django.shortcuts import HttpResponse
 from django.http import JsonResponse
 
+import json
+
 from .ml.ml import predict_disease, precautionDictionary, get_related_symptoms, get_all_symptoms
 
-
+@method_decorator(csrf_exempt, name="dispatch")
 class PredictView(View):
     def post(self, request):
         try:
-            predicted = predict_disease(list(request.body.decode("UTF-8").replace("[", "").replace("]", "").replace(" ", "").replace('"', '').split(",")))
-            return HttpResponse(predicted)
+            data = json.loads(request.body)
+            symptoms = data.get("symptoms", [])
+            predicted = predict_disease(symptoms)
+            return JsonResponse(predicted, safe=False)
 
         except KeyError:
             return HttpResponse("[key error]", status=201)
 
-
+@method_decorator(csrf_exempt, name="dispatch")
 class PrecautionsView(View):
     def post(self, request):
         precautions = []
+        data = json.loads(request.body)
+        diseases = data.get("diseases", [])
 
-        for disease in (list(request.body.decode("UTF-8").replace("[", "").replace("]", "").replace('"', '').split(","))):
-            precautions.append(precautionDictionary[disease])
+        for disease in diseases:
+            precautions.extend(precautionDictionary[disease])
 
-        return HttpResponse(precautions)
+        return JsonResponse({
+            "precautions": precautions
+        }, safe=False)
 
 
 class RelatedSymptomsView(View):

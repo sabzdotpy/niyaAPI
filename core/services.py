@@ -8,6 +8,25 @@ def getHistory(uid):
 def setHistory(uid, history):
     return setHistoryInDatabase(uid, history)
 
+# Journal
+def diary_entry(text, uid):
+    query = f'''
+        The user is writing a diary entry.
+        You don't have to respond to this message. But this diary entry is very important.
+        The user might ask questions based on this diary entry.
+        This diary entry was added on January 29, 2024  6PM.
+
+        Diary entry: {text}
+    '''
+    history = getHistory(uid)
+    chat = model.start_chat(history=history)
+
+    if (history is None):
+        print("Sending context because history is empty.")
+        chat.send_message(context)
+
+    response = chat.send_message(message)
+    setHistory(uid, chat.history)
 
 
 

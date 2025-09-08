@@ -21,5 +21,5 @@ from django.urls import path, include
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("diagnosis/", include("diagnosis.urls")),
-    path("gemini/", include("core.urls")),
+    path("core/", include("core.urls")),
 ]
