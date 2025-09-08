@@ -1,9 +1,8 @@
-
 from google.generativeai import configure, GenerativeModel
 
+from niyabackend.settings import GEMINI_API_KEY
 
-gemini_api_key = "xxx"
-configure(api_key = gemini_api_key)
+configure(api_key = GEMINI_API_KEY)
 
 generation_config = {
   "temperature": 0.9,
@@ -31,4 +30,4 @@ safety_settings = [
 ]
 
 
-model = GenerativeModel('gemini-pro', generation_config=generation_config, safety_settings=safety_settings)
+model = GenerativeModel('gemini-1.5-flash', generation_config=generation_config, safety_settings=safety_settings)

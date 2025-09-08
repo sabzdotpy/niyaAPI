@@ -1,22 +1,31 @@
 from django.shortcuts import HttpResponse
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
 from django.views import View
+
+import json
 
 from .services import sendToChat
 
+@method_decorator(csrf_exempt, name="dispatch")
 class ChatView(View):
     def post(self, request):
-        payload = request.get_json();
+        # chat
+        payload = json.loads(request.body);
         message = payload["message"]
         name = payload["name"]
         uid = payload["uid"]
 
-        print(f"{name} is saying {message}.")
         response = sendToChat(message, name, uid)
 
-        return HttpResponse(response)
+        return JsonResponse({
+            'message': response
+        })
     
-class DiaryResponseView(View):
+class GeminiResponseView(View):
     def post(self, request):
+        # generate_gemini_response
         payload = request.body;
         message = payload["message"]
         name = payload["name"]
@@ -39,3 +48,30 @@ class DiaryResponseView(View):
         response = model.generate_content(query)
 
         return jsonify({'message': response.text})
+    
+
+class DiaryEntryView(View):
+    def post(self, request):
+        # diary_entry
+
+        payload = request.get_json();
+        text = payload["text"]
+        uid = payload["uid"]
+
+        query = f'''
+            The user is writing a diary entry.
+            You don't have to respond to this message. But this diary entry is very important.
+            The user might ask questions based on this diary entry.
+            This diary entry was added on January 29, 2024  6PM.
+
+            Diary entry: {text}
+        '''
+        history = getHistory(uid)
+        chat = model.start_chat(history=history)
+
+        if (history is None):
+            print("Sending context because history is empty.")
+            chat.send_message(context)
+
+        response = chat.send_message(message)
+        setHistory(uid, chat.history)
