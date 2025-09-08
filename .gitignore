@@ -15,9 +15,10 @@ pytest_cache/
 
 # env files
 .env.production
+.env
 
 # firebase
-adminsdk.json
+admin_sdk.json
 
 # database
 db.sqlite3
