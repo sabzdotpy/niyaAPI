@@ -1,4 +1,4 @@
-from django.shortcuts import HttpResponse
+import warnings
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
@@ -52,9 +52,14 @@ class GeminiResponseView(View):
     
 
 @method_decorator(csrf_exempt, name="dispatch")
-@DeprecationWarning("DiaryEntryView is deprecated, GeminiResponseView itself will be responsible for generating response and storing history in am upcoming version.")
 class DiaryEntryView(View):
     def post(self, request):
+        warnings.warn(
+            "DiaryEntryView is deprecated. GeminiResponseView will handle responses and history in future versions.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+         
         payload = json.loads(request.body);
         text = payload["text"]
         uid = payload["uid"]
