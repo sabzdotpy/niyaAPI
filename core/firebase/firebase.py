@@ -1,11 +1,16 @@
 from firebase_admin import credentials, initialize_app, db
+from decouple import config
 import os
+import json
 
+service_account_json = config("GOOGLE_APPLICATION_CREDENTIALS_JSON", default=None)
 
-dirname = os.path.dirname(__file__)
-filename = os.path.join(dirname, 'admin_sdk.json')
+if not service_account_json:
+    raise RuntimeError("GOOGLE_APPLICATION_CREDENTIALS_JSON not set or empty")
 
-cred = credentials.Certificate(filename)
+service_account_info = json.loads(service_account_json)
+
+cred = credentials.Certificate(service_account_info)
 initialize_app(
     cred, {"databaseURL": "https://niya-web-default-rtdb.asia-southeast1.firebasedatabase.app"}
 )

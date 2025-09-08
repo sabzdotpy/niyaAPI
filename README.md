@@ -67,19 +67,19 @@ NiyaAPI is a backend API built with Django, designed to power the Niya health pl
 
 ### MUST DO! Environment Variables & Firebase Setup
 
-1. **Environment Variables:**
-   - Create a `.env` file in the project root.
-   - Add Google Gemini API Key under `GEMINI_API_KEY`. Refer to `.env.sample`.
-   - Example:
-     ```env
-     GEMINI_API_KEY=your_secret_key
-     ```
-
-2. **Google Firebase Admin SDK:**
-   - Obtain your Firebase Admin SDK JSON credentials from the Google Firebase Console.
-   - Place the file at: `core/firebase/admin_sdk.json`
-   - This is required for any Firebase-related features in the API.
-   - **Do not commit this file or the .env file to version control.**
+- **Environment Variables:**
+    1. Gemini API Key
+        - Create a `.env` file in the project root.
+        - Add Google Gemini API Key under `GEMINI_API_KEY`. Refer to `.env.sample`.
+        - Example:
+            ```env
+            GEMINI_API_KEY=your_secret_key
+            ```
+    2. Firebase Admin SDK
+        - Go to Firebase Console > Project Settings > Service Accounts.
+        - Generate a new private key and download the JSON file.
+        - Add the JSON content to `.env` under `GOOGLE_APPLICATION_CREDENTIALS_JSON`.
+        - Refer to `.env.sample` for format.
 
 ---
 
