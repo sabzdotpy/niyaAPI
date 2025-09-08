@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+*.log
+*.pot
+.coverage
+htmlcov/
+.tox/
+pytest_cache/
+.mypy_cache/
+.pytest_cache/
+
+
+# env files
+.env.production
+
+# firebase
+adminsdk.json
+
+# database
+db.sqlite3
