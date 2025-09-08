@@ -1,8 +1,7 @@
 from .firebase.firebase import getHistoryFromDatabase, setHistoryInDatabase
-
+from .gemini import model
 
 # Firebase
-
 def getHistory(uid):
     return getHistoryFromDatabase(uid)
 
